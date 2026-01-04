@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Suggi Habba • Traditional Games Pavilion</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --indigo: #1E2A38;
+            --gold: #F5B700;
+            --sand: #FDF6E3;
+            --clay: #7A4E2D;
+            --accent: #C73E1D;
+            --muted: #6B6B6B;
+            --border: #E6E6E6;
+            --container: 1100px;
+            --radius: 12px;
+            --shadow: 0 10px 30px rgba(30,42,56,0.08);
+            --transition: 180ms ease;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+            background: var(--sand);
+            color: var(--indigo);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.45;
+        }
+
+        /* Layout container */
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .brand .title {
+                font-family: Manrope,Inter,sans-serif;
+                font-weight: 700;
+                font-size: 20px;
+                color: var(--indigo);
+            }
+
+            .brand .meta {
+                font-size: 13px;
+                color: var(--muted)
+            }
+
+        /* Partners area */
+        .partners-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap
+        }
+
+        .partner-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+            transition: transform var(--transition),box-shadow var(--transition);
+        }
+
+            .partner-badge:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow)
+            }
+
+            .partner-badge img {
+                width: 56px;
+                height: auto;
+                display: block;
+                object-fit: contain;
+                border-radius: 6px
+            }
+
+            .partner-badge .ptext {
+                font-weight: 600;
+                color: var(--indigo);
+                font-size: 13px
+            }
+
+        /* Header actions */
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform var(--transition),box-shadow var(--transition);
+        }
+
+            .btn.primary {
+                background: var(--indigo);
+                color: #fff;
+                box-shadow: 0 8px 18px rgba(30,42,56,0.12)
+            }
+
+            .btn.secondary {
+                background: var(--gold);
+                color: var(--indigo)
+            }
+
+            .btn:active {
+                transform: translateY(1px)
+            }
+
+            .btn:focus-visible {
+                outline: 3px solid rgba(30,136,229,0.18);
+                outline-offset: 3px
+            }
+
+            /* Walkathon specific tweaks */
+            .btn.wa {
+                background: #25D366; /* WhatsApp green */
+                color: #fff;
+                box-shadow: 0 6px 16px rgba(37,211,102,0.12);
+            }
+
+        #walkathon .form-grid > div {
+            display: block;
+        }
+
+        #walkathon fieldset {
+            margin: 0 0 6px;
+        }
+
+            #walkathon fieldset legend {
+                font-weight: 700;
+                font-size: 14px;
+            }
+
+        #walkathon .card {
+            padding: 18px;
+        }
+
+        #walkathon input[type="radio"], #walkathon input[type="checkbox"] {
+            transform: scale(1.05);
+            margin-right: 6px
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(180deg,#fff,#fff8ea);
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .hero-grid {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap
+        }
+
+        .hero-left {
+            max-width: 640px
+        }
+
+        .hero h1 {
+            font-family: Manrope,Inter,sans-serif;
+            font-size: 28px;
+            margin: 0 0 8px;
+            color: var(--indigo)
+        }
+
+        .hero p {
+            margin: 6px 0;
+            color: var(--muted)
+        }
+
+        .hero .badges {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap
+        }
+
+        .small-badge {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--clay);
+            font-size: 13px
+        }
+
+        /* Main tabs */
+        nav.tabs {
+            background: #fff;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .tabs-inner {
+            display: flex;
+            gap: 8px;
+            padding: 12px 0;
+            flex-wrap: wrap
+        }
+
+        .tab {
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer
+        }
+
+            .tab.active {
+                background: #f3f7fb;
+                color: var(--indigo);
+                border-color: rgba(30,42,56,0.06)
+            }
+
+        /* Sections */
+        section {
+            padding: 20px 0
+        }
+
+        .section-title {
+            font-family: Manrope,Inter,sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            margin: 0 0 12px;
+            color: var(--indigo)
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            box-shadow: var(--shadow);
+            transition: transform var(--transition)
+        }
+
+            .card:hover {
+                transform: translateY(-4px)
+            }
+
+        /* Games grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+            gap: 16px
+        }
+
+        .game-title {
+            font-weight: 700;
+            color: var(--indigo);
+            margin-bottom: 6px
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 12px
+        }
+
+            .tag.sit {
+                background: #eef9f1;
+                color: #1b5e20
+            }
+
+            .tag.act {
+                background: #fff4f4;
+                color: #b71c1c
+            }
+
+        /* Registration area */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+            gap: 12px
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--indigo);
+            display: block;
+            margin-bottom: 6px
+        }
+
+        /* Pass and slot choices */
+        .choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+            gap: 12px
+        }
+
+        .choice {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: box-shadow var(--transition),transform var(--transition)
+        }
+
+            .choice:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow)
+            }
+
+            .choice.active {
+                border-color: var(--indigo);
+                box-shadow: 0 12px 28px rgba(30,42,56,0.08)
+            }
+
+        /* Sticky checkout */
+        .sticky {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #fff;
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -8px 24px rgba(0,0,0,0.06);
+            z-index: 140
+        }
+
+            .sticky .inner {
+                max-width: var(--container);
+                margin: 0 auto;
+                padding: 12px 20px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px
+            }
+
+        .summary {
+            font-size: 14px;
+            color: var(--muted)
+        }
+
+        .total {
+            font-weight: 800;
+            color: var(--indigo);
+            font-size: 18px
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200
+        }
+
+            .modal.show {
+                display: flex
+            }
+
+            .modal .panel {
+                background: #fff;
+                padding: 18px;
+                border-radius: 12px;
+                max-width: 520px;
+                width: 92%;
+                box-shadow: var(--shadow)
+            }
+
+        /* Footer */
+        footer {
+            background: #fff;
+            border-top: 1px solid var(--border);
+            padding: 18px 0;
+            margin-top: 28px
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        /* Responsive tweaks */
+        @media (max-width:720px) {
+            .hero-grid {
+                flex-direction: column;
+                align-items: flex-start
+            }
+
+            .partner-badge img {
+                width: 44px
+            }
+        }
+        /* Suggi Habba theme additions */
+        :root {
+            --bg-hero: linear-gradient(180deg, #fff8ec 0%, #fff3e0 60%);
+            --accent-1: #C73E1D; /* festival red */
+            --accent-2: #F5B700; /* gold */
+            --muted-2: #7a7a7a;
+            --paper: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));
+        }
+
+        body {
+            background-image: radial-gradient(circle at 10% 10%, rgba(199,62,29,0.03), transparent 8%), radial-gradient(circle at 90% 90%, rgba(245,183,0,0.03), transparent 10%), linear-gradient(180deg, #fffdf9 0%, #fff8f0 100%);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        header {
+            background: linear-gradient(90deg, rgba(199,62,29,0.06), rgba(245,183,0,0.04));
+            backdrop-filter: blur(4px);
+        }
+
+        .brand .title {
+            font-size: 22px;
+            letter-spacing: 0.2px;
+            color: var(--accent-1);
+        }
+
+        .hero {
+            background: var(--bg-hero);
+            padding: 36px 0;
+            border-bottom: none;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            color: var(--indigo);
+            text-shadow: 0 2px 0 rgba(255,255,255,0.6);
+        }
+
+        .hero-left p { color: var(--muted-2); font-size:16px }
+
+        .card {
+            background: linear-gradient(180deg,#ffffff,#fffaf5);
+            border: 1px solid rgba(199,62,29,0.06);
+            box-shadow: 0 8px 30px rgba(199,62,29,0.04);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: "";
+            width:10px;height:10px;border-radius:50%;background:var(--accent-1);box-shadow:0 0 0 6px rgba(247,181,0,0.06)
+        }
+
+        .btn.primary {
+            background: linear-gradient(90deg, var(--indigo), #2b3f5a);
+            box-shadow: 0 10px 24px rgba(30,42,56,0.12);
+            border: none;
+        }
+
+        .btn.primary:hover { transform: translateY(-2px); }
+
+        .tabs-inner { gap: 10px }
+        .tab { padding:10px 14px }
+
+        footer { background: transparent }
+
+        /* small responsive tweaks for theme */
+        @media (max-width:720px) {
+            .hero h1 { font-size: 22px }
+            .section-title { font-size: 18px }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner" role="banner">
+            <div class="brand">
+                <div class="title">Suggi Habba • Traditional Games Pavilion</div>
+                <div class="meta">Koramangala Grounds — 10 Jan 2026 • 11:00–19:00</div>
+
+                <!-- Partners row (visible under meta on desktop and mobile) -->
+                <div class="partners-row" aria-label="Event partners">
+                    <!-- Koramangala RWA: use high-res PNG or SVG; include srcset for retina -->
+                    <!--<div class="partner-badge" title="Koramangala 4th Block RWA">
+                        <picture>-->
+                    <!-- Prefer SVG if available; fallback to PNG -->
+                    <!--<source srcset="rwa-logo.svg 1x, rwa-logo@2x.svg 2x" type="image/svg+xml">
+                            <img src="rwa-logo.png" srcset="rwa-logo@2x.png 2x" alt="Koramangala 4th Block RWA logo" loading="lazy" width="56" height="56" />
+                        </picture>
+                        <div class="ptext">Community Partner — Koramangala 4th Block RWA</div>
+                    </div>-->
+                    <!-- Lions Clubs International -->
+                    <div class="partner-badge" title="Lions Clubs International">
+                        <img src="https://img1.wsimg.com/isteam/ip/530d9094-bdaa-4888-8396-d98afcad6519/482f44d5-534b-4e1e-bbf6-f72d7a7367df.png" />
+                        <!--<picture>
+                            <source srcset="lions-logo.svg 1x, lions-logo@2x.svg 2x" type="image/svg+xml">
+                            <img src="https://img1.wsimg.com/isteam/ip/530d9094-bdaa-4888-8396-d98afcad6519/482f44d5-534b-4e1e-bbf6-f72d7a7367df.png" srcset="lions-logo@2x.png 2x" alt="Lions Clubs International logo" loading="lazy" width="56" height="56" />
+                        </picture>-->
+                        <div class="ptext">Service Partner — Lions Clubs International</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions" role="navigation" aria-label="Primary actions">
+                <button class="btn primary" onclick="scrollToSection('register')">Register</button>
+                <button class="btn secondary" onclick="scrollToSection('games')">Explore Games</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-left">
+                    <h1>Reintroducing Forgotten Treasures — Bridging Generations Through Play</h1>
+                    <p>Curated by Synergify & OG Group with Immaculate Toys. Traditional games, sustainable materials, and family‑first programming.</p>
+                    <div class="badges">
+                        <div class="small-badge">Sit & Play • Activity Zones</div>
+                        <div class="small-badge">Family Challenges • Workshops</div>
+                        <div class="small-badge">Sustainability Focus</div>
+                    </div>
+                </div>
+
+                <!-- Visual / partner emphasis block (logos repeated for credibility) -->
+                <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end">
+                    <div style="background:#fff;border:1px solid var(--border);padding:12px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center">
+                        <img src="lions-logo.png" srcset="lions-logo@2x.png 2x" alt="Lions Clubs International logo" width="84" height="84" style="object-fit:contain;border-radius:8px" loading="lazy">
+                        <div style="text-align:left">
+                            <div style="font-weight:800;color:var(--indigo)">Lions Clubs International</div>
+                            <div style="font-size:13px;color:var(--muted)">Service Partner</div>
+                        </div>
+                    </div>
+
+                    <div style="background:#fff;border:1px solid var(--border);padding:12px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center">
+                        <img src="rwa-logo.png" srcset="rwa-logo@2x.png 2x" alt="Koramangala 4th Block RWA logo" width="84" height="84" style="object-fit:contain;border-radius:8px" loading="lazy">
+                        <div style="text-align:left">
+                            <div style="font-weight:800;color:var(--indigo)">Koramangala 4th Block RWA</div>
+                            <div style="font-size:13px;color:var(--muted)">Community Partner</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="walkathon" style="display:none">
+            <div class="container">
+                <div class="section-title">Millet Walkathon 2026 — Registration</div>
+                <div class="card">
+                    <p style="margin:0 0 12px;color:var(--muted)">Koramangala 4th Block, Bengaluru — Sunday, 11th January 2026. Supported by Government of Karnataka – Department of Agriculture, FSSAI, CFTRI & Koramangala RWA.</p>
+
+                    <div style="margin-bottom:12px">
+                        <button class="btn primary" style="font-weight:900" onclick="document.getElementById('milletForm').scrollIntoView({behavior:'smooth'})">Register Now</button>
+                    </div>
+
+                    <form id="milletForm" class="form-grid" aria-label="Millet Walkathon registration">
+                        <div>
+                            <label for="mw_name">Full name</label>
+                            <input id="mw_name" name="name" type="text" placeholder="Your full name" required>
+                        </div>
+                        <div>
+                            <label for="mw_mobile">Mobile</label>
+                            <input id="mw_mobile" name="mobile" type="tel" placeholder="10-digit mobile" pattern="[0-9]{10}" required>
+                        </div>
+                        <div>
+                            <label for="mw_email">Email</label>
+                            <input id="mw_email" name="email" type="email" placeholder="you@example.com">
+                        </div>
+                        <div>
+                            <label for="mw_age">Age</label>
+                            <input id="mw_age" name="age" type="number" min="1" placeholder="Years">
+                        </div>
+
+                        <div style="grid-column:1 / -1">
+                            <fieldset>
+                                <legend>Event category</legend>
+                                <div style="display:flex;flex-wrap:wrap;gap:12px">
+                                    <label><input type="radio" name="category" value="Millet Walkathon"> Millet Walkathon (~3–5 km) - Siridhanya Nadige</label>
+                                    <label><input type="radio" name="category" value="3K Fun Run"> 3K Fun Run - Family & Friends</label>
+                                    <label><input type="radio" name="category" value="Saree/Lungi Run"> Saree/Lungi Run - Traditional Attire Theme</label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div>
+                            <label for="mw_city">City</label>
+                            <input id="mw_city" name="city" type="text" placeholder="City">
+                        </div>
+                        <div style="grid-column:1 / -1">
+                            <label for="mw_address">Address</label>
+                            <input id="mw_address" name="address" type="text" placeholder="Street, locality">
+                        </div>
+
+                        <div>
+                            <div>Free T-shirt & cap</div>
+                            <div style="display:flex;align-items:center">
+                                <input style="width:50px" type="radio" name="shirt" value="Yes"><div> Yes</div>
+                                <input style="width:50px" type="radio" name="shirt" value="No"><div> No</div>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="size">Size</label>
+                            <select id="size" name="size">
+                                <option value="">Select size</option>
+                                <option>XS</option>
+                                <option>S</option>
+                                <option>M</option>
+                                <option>L</option>
+                                <option>XL</option>
+                                <option>XXL</option>
+                            </select>
+                        </div>
+                        <div style="float:left" class="form-grid">
+                            <div>
+                                <label for="mw_em_name">Emergency contact — name</label>
+                                <input id="mw_em_name" name="em_name" type="text" placeholder="Name">
+                            </div>
+                            <div>
+                                <label for="mw_em_phone">Emergency contact — phone</label>
+                                <input id="mw_em_phone" name="em_phone" type="tel" placeholder="Mobile">
+                            </div>
+                            <div style="grid-column:1 / -1">
+                                <label for="mw_relation">Relation</label>
+                                <input id="mw_relation" name="relation" type="text" placeholder="Relation to participant">
+                            </div>
+                        </div>
+                        <div style="grid-column:1 / -1">
+                            <div style="float:left">
+                                <input type="checkbox" name="declaration" required>
+                            </div>
+                            <div>  I agree to participate voluntarily and follow event safety, health, and environmental guidelines.</div>
+                        </div>
+
+                        <div style="grid-column:1 / -1;display:flex;gap:12px;align-items:center">
+                            <button id="milletRegister" type="submit" class="btn primary">Register</button>
+                            <a id="waMilletLink" class="btn wa" href="#" target="_blank" rel="noopener" aria-label="Register via WhatsApp">WhatsApp</a>
+                            <div id="milletStatus" role="status" aria-live="polite" style="margin-left:12px;color:var(--muted)"></div>
+                        </div>
+                    </form>
+
+                    <div style="margin-top:12px;color:var(--muted);font-size:13px">For organiser use only: Registration No., Verified By, Remarks.</div>
+                </div>
+            </div>
+        </section>
+
+        <nav class="tabs" aria-label="Sections">
+            <div class="container tabs-inner">
+                <button class="tab active" id="tab-about" onclick="showTab('about')">About</button>
+                <button class="tab" id="tab-games" onclick="showTab('games')">Games</button>
+                <button class="tab" id="tab-attractions" onclick="showTab('attractions')">Attractions</button>
+                <button class="tab" id="tab-sustainability" onclick="showTab('sustainability')">Sustainability</button>
+                <button class="tab" id="tab-awards" onclick="showTab('awards')">Recognition</button>
+                <button class="tab" id="tab-register" onclick="showTab('register')">Register</button>
+                <button class="tab" id="tab-walkathon" onclick="showTab('walkathon')">Millet Walkathon</button>
+            </div>
+        </nav>
+
+        <section id="about">
+            <div class="container">
+                <div class="section-title">About the pavilion</div>
+                <div class="card">
+                    <p style="margin:0;color:var(--muted)">Traditional games are living bridges—designed to shape character, foster teamwork, and carry forward values across generations. This pavilion invites families and communities to rediscover play through sustainable materials and curated programming.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="suggi" style="display:none">
+            <div class="container">
+                <div class="section-title">Suggi Habba — Festival Overview</div>
+                <div class="card">
+                    <p style="margin:0;color:var(--muted)">Suggi Habba is a cultural celebration highlighting traditional games, workshops, and community activities across Koramangala. Visit the Games and Attractions tabs for schedules and participation details.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="games" style="display:none">
+            <div class="container">
+                <div class="section-title">Games showcase</div>
+                <div class="grid" id="gamesGrid"></div>
+            </div>
+        </section>
+
+        <section id="attractions" style="display:none">
+            <div class="container">
+                <div class="section-title">Special attractions</div>
+                <div class="card">
+                    <ul style="margin:0 0 0 18px;color:var(--muted)">
+                        <li>Family Game Challenges (Parent–Child)</li>
+                        <li>Traditional Games Quiz & Story Booths</li>
+                        <li>Make Your Own Board Workshop — eco materials</li>
+                        <li>Cultural Photo Booth — “Play the Past”</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="sustainability" style="display:none">
+            <div class="container">
+                <div class="section-title">Sustainability focus</div>
+                <div class="card">
+                    <p style="margin:0;color:var(--muted)">All game materials use natural or recycled resources (wood, stones, shells, seeds). No plastic. 100% compostable packaging.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="awards" style="display:none">
+            <div class="container">
+                <div class="section-title">Recognition & awards</div>
+                <div class="card">
+                    <p style="margin:0;color:var(--muted)">🏆 Suggi Habba Traditional Games Champion 2026 • Certificates • Handcrafted sustainable souvenirs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" style="display:none">
+            <div class="container">
+                <div class="section-title">Register & choose your pass</div>
+
+                <div style="margin-bottom:12px">
+                    <div style="font-weight:700;margin-bottom:8px">Select a time slot</div>
+                    <div class="choices" id="slots"></div>
+                </div>
+
+                <div style="margin-bottom:12px">
+                    <div style="font-weight:700;margin-bottom:8px">Choose your pass</div>
+                    <div class="choices" id="passes"></div>
+                </div>
+
+                <form id="regForm" novalidate>
+                    <div class="form-grid">
+                        <div>
+                            <label for="fullName">Full name</label>
+                            <input id="fullName" name="fullName" type="text" placeholder="Your name" required>
+                        </div>
+                        <div>
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+                        </div>
+                        <div>
+                            <label for="phone">Phone</label>
+                            <input id="phone" name="phone" type="tel" placeholder="10-digit mobile" pattern="[0-9]{10}" required>
+                        </div>
+                    </div>
+                    <p style="color:var(--muted);font-size:13px;margin-top:12px">By proceeding, you agree to pavilion guidelines and festival policies.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky checkout -->
+    <div class="sticky" role="region" aria-label="Checkout bar">
+        <div class="inner container">
+            <div>
+                <div class="summary">Selected: <span id="summary">—</span></div>
+                <div class="total">₹ <span id="total">0</span></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center">
+                <button class="btn primary" onclick="openCheckout()" style="padding: 12px 24px; font-size: 16px;">Proceed with Secure Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="checkoutModal" class="modal" role="dialog" aria-modal="true">
+        <div class="panel" style="text-align:center; max-width: 440px;">
+            <div style="margin-bottom: 20px;">
+                <h3 style="margin:0 0 4px;color:var(--indigo); font-size: 24px;">Secure UPI Payment</h3>
+                <p style="margin:0;color:var(--muted); font-size: 14px;">Complete your registration for Suggi Habba</p>
+            </div>
+            
+            <!-- Mobile Only: Pay in App Button -->
+            <div id="mobilePayAction" style="display:none; margin-bottom: 20px;">
+                <a id="upiIntentLink" href="#" class="btn primary" style="display: block; text-decoration: none; padding: 14px; background: #25D366; color: white;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" style="height: 18px; vertical-align: middle; margin-right: 8px; filter: brightness(0) invert(1);" />
+                    Pay via UPI App
+                </a>
+                <div style="margin: 12px 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px;">
+                    <hr style="flex:1; border:0; border-top:1px solid #eee" />
+                    <span style="padding: 0 10px;">OR SCAN QR</span>
+                    <hr style="flex:1; border:0; border-top:1px solid #eee" />
+                </div>
+            </div>
+
+            <!-- QR Section (Desktop & Fallback) -->
+            <div style="background:#fff;padding:16px;border:1px solid #f0f0f0;border-radius:16px;display:inline-block;margin-bottom:20px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+                <img id="paymentQr" src="" alt="Payment QR" style="display:block;width:180px;height:180px;object-fit:contain" />
+                <div style="margin-top: 10px; font-weight: 700; color: var(--indigo); font-size: 22px;">
+                    ₹ <span id="modalTotal">0</span>
+                </div>
+            </div>
+
+            <div style="text-align: left; background: #f9f9f9; padding: 16px; border-radius: 12px; margin-bottom: 20px;">
+                <label for="utrNumber" style="margin-bottom: 8px; font-weight: 700;">After Payment, enter Transaction ID (UTR)</label>
+                <input id="utrNumber" type="text" placeholder="12-digit UTR Number" style="background: white; border: 2px solid #eee; transition: border-color 0.2s;" />
+                <p style="font-size: 11px; color: var(--muted); margin-top: 6px;">Available in your payment history as 'UTR' or 'Ref No.'</p>
+            </div>
+
+            <div style="display:flex;gap:12px;">
+                <button class="btn secondary" onclick="closeModal()" style="flex: 1; padding: 12px;">Cancel</button>
+                <button id="confirmPayBtn" class="btn primary" onclick="completeRegistration()" style="flex: 2; padding: 12px;">Verify & Confirm</button>
+            </div>
+            
+            <div style="margin-top: 16px; font-size: 12px; color: var(--muted);">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" style="height: 12px; opacity: 0.5;" />
+                &nbsp; Secure Transaction ID is required for verification
+            </div>
+        </div>
+    </div>
+
+    <!--<footer>
+        <div class="container footer-inner">
+            <div style="color:var(--muted)">Part of Suggi Habba @ Koramangala — Cultural & Heritage Zone (Phase 4 • Event Delivery).</div>
+            <div style="display:flex;gap:12px;align-items:center">-->
+    <!--<div class="partner-badge" style="padding:8px 10px">
+        <img src="rwa-logo.png" srcset="rwa-logo@2x.png 2x" alt="Koramangala 4th Block RWA logo" width="48" height="48" loading="lazy">
+        <div class="ptext" style="font-size:13px">Koramangala 4th Block RWA</div>
+    </div>-->
+    <!--<div class="partner-badge" title="Lions Clubs International">
+        <img src="https://img1.wsimg.com/isteam/ip/530d9094-bdaa-4888-8396-d98afcad6519/482f44d5-534b-4e1e-bbf6-f72d7a7367df.png" />-->
+    <!--<picture>
+        <source srcset="lions-logo.svg 1x, lions-logo@2x.svg 2x" type="image/svg+xml">
+        <img src="https://img1.wsimg.com/isteam/ip/530d9094-bdaa-4888-8396-d98afcad6519/482f44d5-534b-4e1e-bbf6-f72d7a7367df.png" srcset="lions-logo@2x.png 2x" alt="Lions Clubs International logo" loading="lazy" width="56" height="56" />
+    </picture>-->
+    <!--<div class="ptext">Service Partner — Lions Clubs International</div>
+                </div>
+            </div>
+        </div>
+    </footer>-->
+    <!-- Razorpay checkout script (keep as-is; replace keys and backend calls in production) -->
+
+
+    <script>
+        /* Data */
+        const games = [
+            { name: "Pachi / Pagade", zone: "Sit & Play" },
+            { name: "Guru Shishya", zone: "Sit & Play" },
+            { name: "Pallankuzhi / Chinumane / Kalah", zone: "Sit & Play" },
+            { name: "Navkakari / Nine Man Morris", zone: "Sit & Play" },
+            { name: "Goat and Tiger (Adu Huli Ata)", zone: "Sit & Play" },
+            { name: "Chaturanga / Draughts / Chess", zone: "Sit & Play" },
+            { name: "Reversi / Othello", zone: "Sit & Play" },
+            { name: "Tic Tac Toe", zone: "Sit & Play" },
+            { name: "Tower of Brahma", zone: "Sit & Play" },
+            { name: "Snakes and Ladders", zone: "Sit & Play" },
+            { name: "Goli (Marbles)", zone: "Activity Zone" },
+            { name: "Gilli Danda", zone: "Activity Zone" },
+            { name: "Lagori", zone: "Activity Zone" },
+            { name: "Skipping (Solo / Team / Synchronised)", zone: "Activity Zone" },
+            { name: "Annekal (Stone Catch Game)", zone: "Activity Zone" },
+            { name: "Top / Bhukari", zone: "Activity Zone" },
+            { name: "Cup and Ball", zone: "Activity Zone" },
+            { name: "Hopscotch / Pondi", zone: "Activity Zone" },
+            { name: "Gavandi (Tamarind Seed Bow & Arrow)", zone: "Activity Zone" },
+            { name: "Cycle Tyre Race", zone: "Activity Zone" },
+        ];
+
+        const slotOptions = [
+            { id: "slot1", label: "11:00–13:00" },
+            { id: "slot2", label: "13:00–15:00" },
+            { id: "slot3", label: "15:00–17:00" },
+            { id: "slot4", label: "17:00–19:00" },
+        ];
+
+        const passes = [
+            { id: "general", name: "General Pass", desc: "Entry + Sit & Play access", price: 199 },
+            { id: "family", name: "Family Duo Pass", desc: "Parent–Child challenge eligibility", price: 299 },
+            { id: "workshop", name: "Workshop Add-on", desc: "Make Your Own Board (eco materials)", price: 149 },
+            { id: "volunteer", name: "Volunteer", desc: "Support pavilion operations (free)", price: 0 },
+        ];
+
+        /* Render functions */
+        function renderGames() {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = games.map(g => `
+                            <div class="card">
+                              <div class="game-title">${g.name}</div>
+                              <div class="tag ${g.zone === 'Sit & Play' ? 'sit' : 'act'}">${g.zone}</div>
+                            </div>
+                          `).join('');
+        }
+
+        function renderSlots() {
+            const el = document.getElementById('slots');
+            el.innerHTML = slotOptions.map(s => `
+                            <div class="choice" data-id="${s.id}" onclick="selectSlot('${s.id}')">${s.label}</div>
+                          `).join('');
+        }
+
+        function renderPasses() {
+            const el = document.getElementById('passes');
+            el.innerHTML = passes.map(p => `
+                            <div class="choice" data-id="${p.id}" onclick="selectPass('${p.id}')">
+                              <div style="font-weight:800">${p.name}</div>
+                              <div style="color:var(--muted);font-size:13px">${p.desc}</div>
+                              <div style="margin-top:8px;font-weight:800;color:var(--indigo)">₹ ${p.price}</div>
+                            </div>
+                          `).join('');
+        }
+
+        let selectedSlot = null;
+        let selectedPass = null;
+
+        function selectSlot(id) {
+            selectedSlot = slotOptions.find(s => s.id === id);
+            document.querySelectorAll('#slots .choice').forEach(c => c.classList.remove('active'));
+            const chosen = document.querySelector(`#slots .choice[data-id="${id}"]`);
+            if (chosen) chosen.classList.add('active');
+            updateSummary();
+        }
+
+        function selectPass(id) {
+            selectedPass = passes.find(p => p.id === id);
+            document.querySelectorAll('#passes .choice').forEach(c => c.classList.remove('active'));
+            const chosen = document.querySelector(`#passes .choice[data-id="${id}"]`);
+            if (chosen) chosen.classList.add('active');
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const sum = document.getElementById('summary');
+            const total = document.getElementById('total');
+            const parts = [];
+            if (selectedPass) parts.push(selectedPass.name);
+            if (selectedSlot) parts.push(selectedSlot.label);
+            sum.textContent = parts.length ? parts.join(' • ') : '—';
+            total.textContent = selectedPass ? selectedPass.price : 0;
+        }
+
+        function showTab(id) {
+            document.querySelectorAll('main section').forEach(s => s.style.display = 'none');
+            const section = document.getElementById(id);
+            if (section) section.style.display = 'block';
+            document.querySelectorAll('nav.tabs .tab').forEach(b => b.classList.remove('active'));
+            const tab = document.getElementById('tab-' + id);
+            if (tab) tab.classList.add('active');
+            window.location.hash = id;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToSection(id) { showTab(id) }
+
+        /* Payment flow (UPI QR & Deep Link) */
+        // IMPORTANT: Update these values
+        const MERCHANT_UPI = "yourname@upi"; // Replace with your actual UPI ID
+        const MERCHANT_NAME = "Suggi Habba Organizers";
+
+        function openCheckout() {
+            // 1. Ensure we are on the register tab so validation works
+            showTab('register');
+            
+            // 2. Check if selections are made
+            if (!selectedPass || !selectedSlot) { 
+                alert('Please select a Time Slot and a Pass first.'); 
+                return; 
+            }
+
+            // 3. Validate form details (Name, Email, Phone)
+            const form = document.getElementById('regForm');
+            if (!form.checkValidity()) { 
+                form.reportValidity(); 
+                return; 
+            }
+            
+            const fullName = document.getElementById('fullName').value.trim();
+            const amount = selectedPass.price;
+
+            if (amount === 0) {
+                // For free passes, skip payment and go to completion
+                completeRegistration();
+                return;
+            }
+
+            // Update modal data
+            document.getElementById('modalTotal').textContent = amount;
+            
+            // Generate UPI Link
+            const transactionNote = encodeURIComponent(`Suggi Habba: ${fullName}`);
+            const upiLink = `upi://pay?pa=${MERCHANT_UPI}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${amount}&cu=INR&tn=${transactionNote}`;
+            
+            // Update QR Code
+            const qrUrl = `https://quickchart.io/qr?text=${encodeURIComponent(upiLink)}&size=300&ecLevel=M&margin=1`;
+            document.getElementById('paymentQr').src = qrUrl;
+
+            // Handle Mobile App Intent
+            const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile/i.test(navigator.userAgent);
+            const mobileAction = document.getElementById('mobilePayAction');
+            if (isMobile) {
+                mobileAction.style.display = 'block';
+                document.getElementById('upiIntentLink').href = upiLink;
+            } else {
+                mobileAction.style.display = 'none';
+            }
+
+            // Show secure payment modal
+            const modal = document.getElementById('checkoutModal');
+            const mainContent = document.querySelector('main');
+            const header = document.querySelector('header');
+            const sticky = document.querySelector('.sticky');
+            
+            modal.classList.add('show');
+            if (mainContent) mainContent.setAttribute('inert', '');
+            if (header) header.setAttribute('inert', '');
+            if (sticky) sticky.setAttribute('inert', '');
+            
+            // Focus inside modal
+            setTimeout(() => {
+                const utrInput = document.getElementById('utrNumber');
+                if (utrInput) utrInput.focus();
+            }, 100);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('checkoutModal');
+            const mainContent = document.querySelector('main');
+            const header = document.querySelector('header');
+            const sticky = document.querySelector('.sticky');
+
+            modal.classList.remove('show');
+            if (mainContent) mainContent.removeAttribute('inert');
+            if (header) header.removeAttribute('inert');
+            if (sticky) sticky.removeAttribute('inert');
+            
+            document.getElementById('utrNumber').value = ''; // Reset on close
+            
+            // Return focus
+            document.querySelector('.sticky .btn.primary').focus();
+        }
+
+        function completeRegistration() {
+            const utrNumber = document.getElementById('utrNumber').value.trim();
+            const btn = document.getElementById('confirmPayBtn');
+
+            // Basic UTR validation for non-free passes
+            if (selectedPass && selectedPass.price > 0) {
+                if (!utrNumber) {
+                    alert('Please enter the 12-digit UTR / Transaction ID after payment.');
+                    document.getElementById('utrNumber').style.borderColor = 'var(--accent)';
+                    return;
+                }
+                if (!/^[0-9]{12}$/.test(utrNumber)) {
+                    alert('Transaction ID (UTR) must be exactly 12 digits.');
+                    return;
+                }
+            }
+
+            if(btn) {
+                btn.textContent = "Verifying Transaction...";
+                btn.disabled = true;
+            }
+
+            // Simulate server submission
+            setTimeout(() => {
+                alert(`SUCCESS! 🎉\n\nThank you ${document.getElementById('fullName').value}.\nRegistration: ${selectedPass ? selectedPass.name : ''}\nSlot: ${selectedSlot ? selectedSlot.label : ''}\n\nWe will verify your payment (${utrNumber || 'Free'}) and send confirmation via SMS/Email shortly.`);
+                
+                closeModal();
+                
+                // Reset everything
+                document.getElementById('regForm').reset();
+                selectedPass = null;
+                selectedSlot = null;
+                document.querySelectorAll('.choice').forEach(c => c.classList.remove('active'));
+                updateSummary();
+
+                if(btn) {
+                    btn.textContent = "Verify & Confirm";
+                    btn.disabled = false;
+                }
+                
+                // Switch back to About/Home
+                showTab('about');
+            }, 1500);
+        }
+
+        /* Modal close on outside click */
+        document.getElementById('checkoutModal').addEventListener('click', (e) => {
+            if (e.target.id === 'checkoutModal') closeModal();
+        });
+
+        /* Init */
+        renderGames();
+        renderSlots();
+        renderPasses();
+        showTab('about');
+
+        // Millet Walkathon form wiring
+        (function () {
+            const milletForm = document.getElementById('milletForm');
+            const milletStatus = document.getElementById('milletStatus');
+            const waMilletLink = document.getElementById('waMilletLink');
+            if (!milletForm) return;
+
+            // Replace this with your deployed Google Apps Script Web App URL
+            // Example Apps Script should accept POST JSON and append to a sheet
+            const GOOGLE_SHEETS_ENDPOINT = 'https://docs.google.com/spreadsheets/d/143_KpURAQvm2BOxKOiGh7W4xiZwGLFKwwXnSCZWDI2Y/edit?usp=sharing';
+
+            function preview(fd) {
+                return `Millet Walkathon 2026 — ${fd.get('name') || ''}\nMobile: ${fd.get('mobile') || ''}\nAge: ${fd.get('age') || ''}\nCategory: ${fd.get('category') || ''}\nSize: ${fd.get('size') || ''}`;
+            }
+
+            milletForm.addEventListener('input', () => {
+                const fd = new FormData(milletForm);
+                if (waMilletLink) waMilletLink.href = 'https://wa.me/917892855185?text=' + encodeURIComponent(preview(fd));
+            });
+
+            milletForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (milletStatus) milletStatus.textContent = 'Registering...';
+                try {
+                    // simulate network
+                    await new Promise(r => setTimeout(r, 700));
+
+                    // generate 5-digit random number padded with zeros
+                    const rnd = Math.floor(Math.random() * 100000).toString().padStart(5, '0');
+                    const regNo = `Millet-${rnd}`;
+
+                    if (milletStatus) milletStatus.innerHTML = `<span style="color:var(--indigo);font-weight:700">Registered! Reg. No: ${regNo}. We\'ll contact you with details.</span>`;
+
+                    // update WhatsApp link to include registration number
+                    if (waMilletLink) {
+                        const fd = new FormData(milletForm);
+                        const message = preview(fd) + `\nRegistration No: ${regNo}`;
+                        waMilletLink.href = 'https://wa.me/917892855185?text=' + encodeURIComponent(message);
+                    }
+
+                    // attempt to send to Google Sheets endpoint if configured
+                    (function(){
+                        function isLikelyWebAppUrl(url){
+                            if (!url) return false;
+                            // spreadsheet edit/view url is not a web app endpoint
+                            if (url.indexOf('docs.google.com/spreadsheets') !== -1) return false;
+                            // basic check for script.google.com or web app exec url
+                            if (url.indexOf('script.google.com') !== -1) return true;
+                            if (url.indexOf('https://') === 0 && url.indexOf('replace_with') === -1 && url.indexOf('REPLACE_WITH') === -1) return true;
+                            return false;
+                        }
+
+                        if (!GOOGLE_SHEETS_ENDPOINT || !isLikelyWebAppUrl(GOOGLE_SHEETS_ENDPOINT)){
+                            // show a helpful hint to developer/user instead of attempting a failing fetch
+                            if (milletStatus) milletStatus.innerHTML += ' <span style="color:#b71c1c">(Sheets save not configured — set GOOGLE_SHEETS_ENDPOINT to your Apps Script Web App URL)</span>';
+                            return;
+                        }
+
+                        try {
+                            const data = Object.fromEntries(new FormData(milletForm));
+                            data.registration = regNo;
+                            // Send as JSON
+                            fetch(GOOGLE_SHEETS_ENDPOINT, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(data),
+                            }).then(res => {
+                                if (!res.ok) throw new Error('Network response was not ok');
+                                return res.json().catch(()=>({ok:true}));
+                            }).then(() => {
+                                // success - nothing more to do
+                            }).catch(err => {
+                                console.warn('Sheets submit failed', err);
+                                if (milletStatus) milletStatus.innerHTML += ' <span style="color:#b71c1c">(Couldn\'t save to Sheets)</span>';
+                            });
+                        } catch (err) {
+                            console.warn('Sheets submit error', err);
+                        }
+                    })();
+
+                    // reset form after success
+                    milletForm.reset();
+                } catch (err) {
+                    if (milletStatus) milletStatus.innerHTML = '<span style="color:#b71c1c">Couldn\'t register. Try via WhatsApp.</span>';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
